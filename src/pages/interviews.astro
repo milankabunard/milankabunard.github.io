@@ -1,0 +1,47 @@
+---
+import Thread from '../layouts/Thread.astro';
+import { artist } from '../data/site.js';
+
+const intro = [
+  'Milanka Bunard has been showing her work to the public for more than a decade. Her exhibitions include the Centre culturel canadien in Paris, the Islip Art Museum in New York, the Karuizawa New Art Museum in Japan and the Tweed River Art Gallery in Australia, and her work is held in public and private collections in Vancouver, New York, Paris, Chicago, São Paulo and Barcelona.',
+  'At home in Vancouver she opens her studio to visitors during the Eastside Culture Crawl and arranges private viewings on request. Her work ranges from painting on wood panel and canvas to red thread stitched into paper.',
+];
+---
+<Thread title="Interviews" description={`Interviews with ${artist.name}.`} image="/interviews/milanka-shaw-tv-poster.jpg">
+  <main>
+    <header class="opening">
+      <h1>Interviews</h1>
+      {intro.map((p) => <p>{p}</p>)}
+    </header>
+
+    <article class="clip">
+      <figure>
+        <video controls preload="metadata" playsinline width="640" height="480"
+          poster="/interviews/milanka-shaw-tv-poster.jpg">
+          <source src="/interviews/milanka-shaw-tv.mp4" type="video/mp4" />
+          <a href="/interviews/milanka-shaw-tv.mp4">Download the video (MP4, 7.7 MB)</a>
+        </video>
+        <figcaption>
+          <strong>Shaw TV, The Express</strong>
+          <span>A studio visit with {artist.name}, with her portraits on the easel and on the walls. 1 min 26 s.</span>
+        </figcaption>
+      </figure>
+    </article>
+  </main>
+</Thread>
+
+<style>
+  main { padding: 120px var(--gutter) 140px; max-width: 900px; margin: 0 auto; }
+  .opening { max-width: 680px; margin: 0 auto 56px; }
+  h1 { font: 300 italic clamp(32px, 4.6vw, 48px)/1.2 var(--serif); margin: 0 0 24px; }
+  .opening p { font: 300 18px/1.65 var(--serif); margin: 0 0 16px; }
+
+  .clip figure {
+    margin: 0; background: var(--card); padding: 14px 14px 0; transform: rotate(-0.6deg);
+    box-shadow: 0 2px 2px rgb(60 40 20 / 0.12), 0 24px 48px -16px rgb(60 40 20 / 0.45);
+  }
+  .clip video { display: block; width: 100%; height: auto; background: #111; }
+  figcaption { display: grid; gap: 4px; padding: 12px 2px 16px; font-size: 12px; }
+  figcaption strong { font-weight: 500; color: var(--thread); }
+  figcaption span { color: var(--muted); }
+</style>
