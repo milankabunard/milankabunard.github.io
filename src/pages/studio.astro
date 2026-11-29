@@ -1,0 +1,45 @@
+---
+import Thread from '../layouts/Thread.astro';
+import { artist } from '../data/site.js';
+---
+<Thread title="Visit the studio" description={`Visit ${artist.name}'s studio in Vancouver.`} image="/interviews/milanka-paintings-poster.jpg">
+  <main>
+    <header class="opening">
+      <h1>Visit the studio</h1>
+      <p>{artist.name} paints on wood panel and canvas in her studio in Vancouver. The film below shows work from her series Nerves and feelings, Mood indigo and Sunset in the morning.</p>
+      <p>She opens the studio to visitors during the <a href={artist.cultureCrawl}>Eastside Culture Crawl</a>, and arranges private viewings on request. To arrange a visit, write to <a href={`mailto:${artist.pressEmail}`}>{artist.pressEmail}</a>.</p>
+    </header>
+
+    <article class="clip">
+      <figure>
+        <video controls preload="metadata" playsinline width="720" height="1280"
+          poster="/interviews/milanka-paintings-poster.jpg">
+          <source src="/interviews/milanka-paintings.mp4" type="video/mp4" />
+          <a href="/interviews/milanka-paintings.mp4">Download the video (MP4, 4.8 MB)</a>
+        </video>
+        <figcaption>
+          <strong>Paintings</strong>
+          <span>A short film of {artist.name}'s paintings, series by series. 35 s.</span>
+        </figcaption>
+      </figure>
+    </article>
+  </main>
+</Thread>
+
+<style>
+  main { padding: 120px var(--gutter) 140px; max-width: 900px; margin: 0 auto; }
+  .opening { max-width: 680px; margin: 0 auto 56px; }
+  h1 { font: 300 italic clamp(32px, 4.6vw, 48px)/1.2 var(--serif); margin: 0 0 24px; }
+  .opening p { font: 300 18px/1.65 var(--serif); margin: 0 0 16px; }
+  .opening a { color: var(--thread); }
+
+  .clip { max-width: 400px; margin: 0 auto; }
+  .clip figure {
+    margin: 0; background: var(--card); padding: 14px 14px 0; transform: rotate(0.8deg);
+    box-shadow: 0 2px 2px rgb(60 40 20 / 0.12), 0 24px 48px -16px rgb(60 40 20 / 0.45);
+  }
+  .clip video { display: block; width: 100%; height: auto; background: #111; }
+  figcaption { display: grid; gap: 4px; padding: 12px 2px 16px; font-size: 12px; }
+  figcaption strong { font-weight: 500; color: var(--thread); }
+  figcaption span { color: var(--muted); }
+</style>

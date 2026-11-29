@@ -1,0 +1,72 @@
+---
+import Thread from '../layouts/Thread.astro';
+import { artist, shortBio, longBio, statement } from '../data/site.js';
+import { pressWorks } from '../data/press.js';
+import { allWorks, full, thumb } from '../lib/works.js';
+
+const works = pressWorks.map((p) => {
+  const w = allWorks.find((w) => w.id === p.id);
+  if (!w) throw new Error(`press.js: no work with id ${p.id}`);
+  return { ...w, year: 'year' in p ? p.year : w.year, medium: p.medium ?? w.medium };
+});
+const caption = (w) => [w.year ? `${w.title}, ${w.year}` : w.title, w.medium, w.dimensions].filter(Boolean).join('. ');
+const filename = (w) => `milanka-bunard-${w.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.jpg`;
+---
+<Thread title="Press" description={shortBio}>
+  <main>
+    <header class="opening">
+      <h1>Press</h1>
+      <p>For interviews, images and information, write to <a href={`mailto:${artist.pressEmail}`}>{artist.pressEmail}</a>.</p>
+    </header>
+
+    <section class="sheet">
+      <h2>Short bio</h2>
+      <p>{shortBio}</p>
+    </section>
+
+    <section class="sheet">
+      <h2>Long bio</h2>
+      {longBio.map((p) => <p>{p}</p>)}
+      <p class="muted">Full exhibition list: <a href="/about/#exhibitions">About</a>.</p>
+    </section>
+
+    <section class="sheet">
+      <h2>Artist statement</h2>
+      <p>{statement}</p>
+    </section>
+
+    <section id="images">
+      <h2>Images</h2>
+      <p class="note">Images may be reproduced with the caption shown and the credit “Courtesy of the artist.” Higher-resolution files for print are available on request.</p>
+      <ul class="images">
+        {works.map((w) => (
+          <li>
+            <a href={`/work/${w.id}/`}><img src={thumb(w)} alt={w.alt} loading="lazy" /></a>
+            <p>{caption(w)}</p>
+            <a class="download" href={full(w)} download={filename(w)}>download JPG</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Thread>
+
+<style>
+  main { padding: 120px var(--gutter) 140px; max-width: 900px; margin: 0 auto; }
+  .opening { max-width: 680px; margin: 0 0 56px; }
+  h1 { font: 300 italic clamp(32px, 4.6vw, 48px)/1.2 var(--serif); margin: 0 0 24px; }
+  .opening p { font: 300 18px/1.65 var(--serif); margin: 0; }
+  h2 { font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--thread); margin: 0 0 20px; }
+  section { margin-top: 48px; }
+  .sheet { background: var(--card); padding: clamp(20px, 4vw, 40px); box-shadow: 0 1px 1px rgb(60 40 20 / 0.12), 0 16px 32px -14px rgb(60 40 20 / 0.35); max-width: 640px; }
+  .sheet p { font-size: 14px; }
+  .muted, .note { color: var(--muted); }
+  #images { margin-top: 72px; }
+  .note { max-width: 640px; }
+
+  .images { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+  .images li { background: var(--card); padding: 10px 10px 14px; display: grid; gap: 8px; align-content: start; font-size: 12px; box-shadow: 0 1px 1px rgb(60 40 20 / 0.12), 0 8px 16px -8px rgb(60 40 20 / 0.35); }
+  .images img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .images p { margin: 0; }
+  .download { font: 500 11px var(--mono); color: var(--thread); }
+</style>

@@ -5,6 +5,7 @@ export const artist = {
   tagline: 'Contemporary visual artist, Vancouver',
   instagram: 'https://www.instagram.com/milankabunard/',
   cultureCrawl: 'https://culturecrawl.ca',
+  pressEmail: 'milankaart@gmail.com',
 };
 
 export const statement =
@@ -14,6 +15,17 @@ export const bio = [
   'Milanka Bunard is a multidisciplinary contemporary artist living and working in Vancouver, Canada.',
   'She has been widely exhibited internationally and locally. Her artwork can be found in public and private collections in Vancouver, New York, Paris, Chicago, São Paulo and Barcelona.',
   'Milanka explores the two-dimensional and three-dimensional world through different media, trying to build a bridge between painting and sculpture. Her latest interest is the play between paper and thread.',
+];
+
+// For the press page. The short bio is about 50 words, the long one about 200.
+export const shortBio =
+  'Milanka Bunard is a multidisciplinary artist based in Vancouver, Canada. She paints on wood panel and canvas and stitches drawings in red thread into paper. Her work has been exhibited in Paris, New York, Chicago, Japan, Spain and Australia, and is held in collections in Vancouver, New York, Paris, Chicago, São Paulo and Barcelona.';
+
+export const longBio = [
+  'Milanka Bunard is a multidisciplinary contemporary artist living and working in Vancouver, Canada. Her work moves between two and three dimensions; she describes it as an attempt to build a bridge between painting and sculpture.',
+  'Since 2011 she has made drawings in red thread stitched into paper, some with gold leaf. In recent years she has worked mainly in painting on wood panel and canvas, in series that run to dozens of works: Nerves and feelings, Mood indigo and Sunset in the morning. She often combines acrylic, oil, resin and other materials in a single surface.',
+  'She has exhibited at the Centre culturel canadien in Paris for its 50th anniversary (2020), the Islip Art Museum in New York (2019), the Karuizawa New Art Museum in Japan (2016), the Museo Interactivo de Historia in Lugo, Spain (2014) and the Tweed River Art Gallery in Australia (2013), and in Fluxus exhibitions in Chicago, Minneapolis and Cambridge, Massachusetts (2014). Her work is held in public and private collections in Vancouver, New York, Paris, Chicago, São Paulo and Barcelona.',
+  'She opens her studio to visitors during the Eastside Culture Crawl.',
 ];
 
 export const collections = ['Vancouver', 'New York', 'Paris', 'Chicago', 'São Paulo', 'Barcelona'];
