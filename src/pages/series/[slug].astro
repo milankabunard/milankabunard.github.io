@@ -3,11 +3,13 @@ import Thread from '../../layouts/Thread.astro';
 import Surface from '../../components/Surface.astro';
 import { allSeries, full } from '../../lib/works.js';
 import { artist } from '../../data/site.js';
+import { seriesText } from '../../data/series.js';
 
 export function getStaticPaths() {
   return allSeries().map((s) => ({ params: { slug: s.slug }, props: { series: s } }));
 }
 const { series } = Astro.props;
+const text = seriesText[series.slug] || [];
 const count = `${series.works.length} ${series.works.length === 1 ? 'work' : 'works'}`;
 ---
 <Thread title={series.name} description={`${series.name}: ${count} by ${artist.name}.`} image={full(series.works[0])}>
@@ -16,6 +18,15 @@ const count = `${series.works.length} ${series.works.length === 1 ? 'work' : 'wo
       <p class="kicker">series</p>
       <h1>{series.name}</h1>
       <p class="count">{count}</p>
+      {text.length > 0 && (
+        <div class="text">
+          {text.map((para) => (
+            <p>{(Array.isArray(para) ? para : [para]).map((piece) =>
+              typeof piece === 'string' ? piece : <a href={piece.href}>{piece.text}</a>
+            )}</p>
+          ))}
+        </div>
+      )}
     </header>
     <Surface works={series.works} />
   </main>
@@ -27,4 +38,6 @@ const count = `${series.works.length} ${series.works.length === 1 ? 'work' : 'wo
   .kicker { font-size: 12px; color: var(--thread); margin: 0 0 8px; }
   h1 { font: 300 italic clamp(30px, 4.4vw, 48px)/1.2 var(--serif); margin: 0 0 12px; }
   .count { color: var(--muted); font-size: 12px; margin: 0; }
+  .text { margin-top: 5vh; text-align: left; }
+  .text p { margin: 0 0 1em; }
 </style>

@@ -1,4 +1,7 @@
 import works from '../data/works.json';
+import { redThreadIds } from '../data/series.js';
+
+const redThread = new Set(redThreadIds);
 
 // Newest first.
 export const allWorks = works;
@@ -30,7 +33,9 @@ export function neighbours(id) {
 // A series is the title without its number: "Mood indigo number 5",
 // "Inner landscape No.2" and "Saturation 3" belong to "Mood indigo",
 // "Inner landscape" and "Saturation". A trailing year is kept.
-function parseSeries(title) {
+// Works listed in redThreadIds belong to "Red Thread" instead.
+function parseSeries(title, id) {
+  if (redThread.has(id)) return { name: 'Red Thread', key: 'red thread', n: 0 };
   const t = title.trim();
   const m = t.match(/^(.*?)\s*(?:\b(?:number|no\.?)\s*|#)(\d+)\b.*$/i) || t.match(/^(.*?)\s+(\d{1,2})$/);
   const name = (m ? m[1] : t).replace(/[\s,]+$/, '');
@@ -44,7 +49,7 @@ const slugify = (s) =>
 export function allSeries() {
   const groups = new Map();
   for (const w of works) {
-    const s = parseSeries(w.title);
+    const s = parseSeries(w.title, w.id);
     if (!groups.has(s.key)) groups.set(s.key, { name: s.name, items: [] });
     groups.get(s.key).items.push({ w, n: s.n });
   }
